@@ -71,7 +71,6 @@
           <label><input type="checkbox" data-l="odf" checked> Outer dense fibres</label>
           <label><input type="checkbox" data-l="fs" checked> Fibrous sheath</label>
         </div>
-        <label style="display:block;margin-top:10px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="smokeTog"> Smoking overlay (2015 study)</label>
         <button id="ar" style="margin-top:8px">▶ Trigger acrosome reaction</button>
       </div>
     </aside>
@@ -121,8 +120,16 @@
     <p class="sub" style="margin:6px 0 0">Gene links are from general knowledge, so check them in the papers. Click the matching part on the 3D sperm to see more about its genes.</p>
   </section>
 
+  <h3 class="sub3d">Papers</h3>
+  <p class="sub" style="margin:0 0 8px">Switch a paper on to open its figure here. Smoking-linked genes also appear on the part cards above.</p>
+  <label class="card paperrow" for="smokeTog">
+    <span class="switch"><input type="checkbox" id="smokeTog"><span class="sl"></span></span>
+    <span><b>Sperm mRNAs and microRNAs as candidate markers for the impact of toxicants on human spermatogenesis: an application to tobacco smoking</b><br><span class="sub">Metzler-Guillemain C, Victorero G, Lepoivre C, Bergon A, Yammine M, Perrin J, Sari-Minodier I, Boulanger N, Rihet P, Nguyen C · Syst Biol Reprod Med 2015; 61(3):139–149</span></span>
+  </label>
+
   <section class="card" id="smoke" style="display:none;margin-top:14px">
-    <h3 style="margin:0 0 4px">Example: smoking and sperm RNA</h3>
+    <h3 style="margin:0 0 2px">Sperm mRNAs and microRNAs as candidate markers for the impact of toxicants on human spermatogenesis: an application to tobacco smoking</h3>
+    <div class="sub" style="margin-bottom:6px">Metzler-Guillemain et al., 2015</div>
     <p class="sub">Pilot study of 8 smokers and 8 non-smokers (<i>Metzler-Guillemain et al. 2015</i>). Sperm carry a few leftover mRNAs and small RNAs. Smoking was linked to higher or lower levels of some of them.</p>
     <div class="smk-how"><b>How to read it:</b> a <b>miRNA</b> is a tiny RNA that turns <i>down</i> the mRNAs it matches. So if a miRNA goes <b>up</b>, its target mRNAs tend to go <b>down</b>; if it goes <b>down</b>, its targets tend to go <b>up</b>. Switch between non-smoker and smoker to watch the bars change.</div>
     <div class="seg" id="smokeSeg" style="margin:8px 0"><button>Non-smoker</button><button>Smoker</button></div>

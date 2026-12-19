@@ -58,6 +58,6 @@ S.dom.addEventListener('click',e=>{
 S.dom.addEventListener('pointerleave',()=>{if(!ST.pinned)show(null);});
 
 $('#smokeTog').onchange=e=>{smokeOn=e.target.checked;$('#smoke').style.display=smokeOn?'block':'none';
-  if(smokeOn)$('#smoke').scrollIntoView({behavior:'smooth',block:'start'});const k=shown;shown=null;show(k);};
+  const k=shown;shown=null;show(k);};
 setMode('active');speedLabel();show(null);
 })();
