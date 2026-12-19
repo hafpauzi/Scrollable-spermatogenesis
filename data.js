@@ -139,4 +139,11 @@ const GLOSS = {
   spermiation:{t:'Spermiation', g:1, d:'The final release of mature spermatids from their Sertoli cells into the lumen.'},
   capacitation:{t:'Capacitation', g:1, d:'Final maturation of sperm inside the female tract that lets them hyperactivate and undergo the acrosome reaction.'}
 };
+
+GLOSS.efferent={t:'Efferent ductules', g:1, d:'About a dozen small tubes that carry sperm from the rete testis out of the testis into the head of the epididymis. Their lining reabsorbs much of the testicular fluid, concentrating the sperm.'};
+GLOSS.straight={t:'Straight tubules (tubuli recti)', g:1, d:'Short, straight connections between the end of each seminiferous tubule and the rete testis. Their lining has Sertoli-type cells but no germ cells.'};
+GLOSS.vaginalis={t:'Tunica vaginalis', g:1, d:'A thin double-layered sac covering the front and sides of the testis, with a slippery film of fluid between its layers so the testis can move freely in the scrotum. A build-up of fluid here is called a hydrocele.'};
+GLOSS.epi_head={t:'Head of the epididymis', g:1, d:'Receives sperm from the efferent ductules. Fluid is absorbed here and the sperm begin to mature.'};
+GLOSS.epi_body={t:'Body of the epididymis', g:1, d:'Sperm keep maturing as they travel along the tightly coiled duct, gaining the ability to swim. The whole epididymis is one tube several metres long, folded up very compactly.'};
+GLOSS.epi_tail={t:'Tail of the epididymis', g:1, d:'Stores mature sperm until ejaculation, then continues as the vas deferens.'};
 const STAGE_TERM = {sg:'spermatogonium',psc:'primary_spermatocyte',mei1:'meiosis1',ssc:'secondary_spermatocyte',mei2:'meiosis2',rst:'spermatid',spg:'spermiogenesis',spz:'spermatozoon'};
