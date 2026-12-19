@@ -57,7 +57,7 @@ S.dom.addEventListener('click',e=>{
 });
 S.dom.addEventListener('pointerleave',()=>{if(!ST.pinned)show(null);});
 
-$('#smokeTog').onchange=e=>{smokeOn=e.target.checked;$('#smoke').style.display=smokeOn?'block':'none';
+$('#smokeTog').onclick=()=>{smokeOn=!smokeOn;$('#smokeTog').setAttribute('aria-expanded',smokeOn);$('#smoke').style.display=smokeOn?'block':'none';
   const k=shown;shown=null;show(k);};
 setMode('active');speedLabel();show(null);
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D healthy sperm: shape and movement</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="p3d">
 
@@ -121,11 +121,11 @@
   </section>
 
   <h3 class="sub3d">Papers</h3>
-  <p class="sub" style="margin:0 0 8px">Switch a paper on to open its figure here. Smoking-linked genes also appear on the part cards above.</p>
-  <label class="card paperrow" for="smokeTog">
-    <span class="switch"><input type="checkbox" id="smokeTog"><span class="sl"></span></span>
-    <span><b>Sperm mRNAs and microRNAs as candidate markers for the impact of toxicants on human spermatogenesis: an application to tobacco smoking</b><br><span class="sub">Metzler-Guillemain C, Victorero G, Lepoivre C, Bergon A, Yammine M, Perrin J, Sari-Minodier I, Boulanger N, Rihet P, Nguyen C · Syst Biol Reprod Med 2015; 61(3):139–149</span></span>
-  </label>
+  <p class="sub" style="margin:0 0 8px">Click a paper to open its figure. Smoking-linked genes also appear on the part cards above.</p>
+  <button type="button" class="card paperrow" id="smokeTog" aria-expanded="false" aria-controls="smoke">
+    <span class="chev">▸</span>
+    <span class="ptxt"><b class="ptitle">Sperm mRNAs and microRNAs as candidate markers for the impact of toxicants on human spermatogenesis: an application to tobacco smoking</b><span class="sub pby">Metzler-Guillemain C, Victorero G, Lepoivre C, Bergon A, Yammine M, Perrin J, Sari-Minodier I, Boulanger N, Rihet P, Nguyen C · Syst Biol Reprod Med 2015; 61(3):139–149</span></span>
+  </button>
 
   <section class="card" id="smoke" style="display:none;margin-top:14px">
     <h3 style="margin:0 0 2px">Sperm mRNAs and microRNAs as candidate markers for the impact of toxicants on human spermatogenesis: an application to tobacco smoking</h3>
@@ -148,10 +148,10 @@
 
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
-<script src="data.js?v=6"></script>
-<script src="genes.js?v=6"></script>
-<script src="sperm3d.js?v=6"></script>
-<script src="sperm3d-ui.js?v=6"></script>
-<script src="smoking.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="genes.js?v=7"></script>
+<script src="sperm3d.js?v=7"></script>
+<script src="sperm3d-ui.js?v=7"></script>
+<script src="smoking.js?v=7"></script>
 </body>
 </html>
