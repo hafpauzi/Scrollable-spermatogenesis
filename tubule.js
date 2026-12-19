@@ -27,13 +27,13 @@ function chromSVG(kind,cx,cy,k){
 }
 
 /* ---- cells ---- */
-function cell(st,cx,cy,r,kind,lab){
+function cell(st,cx,cy,r,kind,lab,gl){
   const col=stageById(st).col, nr=r*.62;
-  let o=`<g class="cell" data-stage="${st}">`;
+  let o=`<g class="cell" data-stage="${st}"${gl?` data-gloss="${gl}"`:''}>`;
   o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2"/>`;
   o+=`<circle cx="${cx}" cy="${cy}" r="${nr}" fill="#0b1220" fill-opacity=".6" stroke="${col}" stroke-opacity=".6"/>`;
   if(S.show.chrom&&kind) o+=chromSVG(kind,cx,cy,nr/17);
-  if(S.show.labels&&lab) o+=`<text class="tag" x="${cx}" y="${cy-r-6}" text-anchor="middle" style="fill:${col}">${lab}</text>`;
+  if(S.show.labels&&lab) o+=`<text class="tag" data-gloss="ploidy" x="${cx}" y="${cy-r-6}" text-anchor="middle" style="fill:${col}">${lab}</text>`;
   return o+'</g>';
 }
 function spermatid(x,y,s,rot,clk,idx,st){
@@ -45,39 +45,44 @@ function spermatid(x,y,s,rot,clk,idx,st){
   if(L>1){
     let d=`M${x} ${nY-nry}`;
     for(let i=1;i<=18;i++){const f=i/18; d+=` L${(x+Math.sin(f*7-clk*6+idx)*5*f).toFixed(1)} ${(nY-nry-L*f).toFixed(1)}`;}
-    o+=`<path d="${d}" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"/>`;
+    o+=`<path data-gloss="flagellum" d="${d}" fill="none" stroke="#a78bfa" stroke-width="6" stroke-opacity="0" stroke-linecap="round"/><path data-gloss="flagellum" d="${d}" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"/>`;
   }
   o+=`<circle cx="${x}" cy="${cyY}" r="${cr}" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="1.6"/>`;
   o+=`<ellipse cx="${x}" cy="${nY}" rx="${nrx}" ry="${nry}" fill="#0b1220" fill-opacity="${lerp(.6,1,e)}" stroke="${col}" stroke-opacity=".8"/>`;
   if(S.show.chrom&&s<.4) o+=`<g opacity="${1-s/.4}">${chromSVG('haploid',x,nY,nrx/17)}</g>`;
   if(s>.12){
     const ary=lerp(1.5,5,seg(s,.12,.7));
-    o+=`<ellipse cx="${x}" cy="${nY+nry-ary*.3}" rx="${nrx*lerp(.5,1.02,seg(s,.12,.6))}" ry="${ary}" fill="#e0f2fe"/>`;
+    o+=`<ellipse data-gloss="acrosome_cap" cx="${x}" cy="${nY+nry-ary*.3}" rx="${nrx*lerp(.5,1.02,seg(s,.12,.6))}" ry="${ary}" fill="#e0f2fe"/>`;
   }
   return o+'</g>';
 }
 
-/* ---- background ---- */
+/* ---- background (every region carries data-gloss for hover definitions) ---- */
 function background(){
-  let o=`<rect x="0" y="0" width="900" height="140" fill="#070c13"/>`;
-  o+=`<rect x="0" y="140" width="900" height="432" fill="#0e1824"/>`;
-  o+=`<rect x="0" y="578" width="900" height="42" fill="#1b1326"/>`;
+  const T=(x,y,txt,key,extra='')=>`<text data-gloss="${key}" x="${x}" y="${y}" ${extra}>${txt}</text>`;
+  let o=`<rect data-gloss="lumen" x="0" y="0" width="900" height="140" fill="#070c13"/>`;
+  o+=`<rect data-gloss="adluminal" x="0" y="140" width="900" height="315" fill="#0e1824"/>`;
+  o+=`<rect data-gloss="basal" x="0" y="455" width="900" height="117" fill="#0e1824"/>`;
+  o+=`<rect data-gloss="interstitium" x="0" y="578" width="900" height="42" fill="#1b1326"/>`;
   o+=`<path d="M0 574 Q75 566 150 574 T300 574 T450 574 T600 574 T750 574 T900 574" fill="none" stroke="#cbd5e1" stroke-width="4"/>`;
+  o+=`<path data-gloss="lamina" d="M0 574 Q75 566 150 574 T300 574 T450 574 T600 574 T750 574 T900 574" fill="none" stroke="#000" stroke-opacity="0" stroke-width="20"/>`;
   if(S.show.sertoli){
     const pillar=`<path d="M55 574 C45 450 85 320 75 215 C72 160 110 140 132 158 C150 210 172 360 168 574 Z" fill="#7c8aa0" fill-opacity=".16" stroke="#94a3b8" stroke-opacity=".45"/>
       <ellipse cx="112" cy="530" rx="28" ry="20" fill="#7c8aa0" fill-opacity=".3" stroke="#94a3b8" stroke-opacity=".5"/>
       <path d="M168 500 C230 490 280 500 320 485 M160 400 C220 385 270 400 310 380 M150 300 C200 290 250 300 290 280 M140 215 C190 205 230 210 270 195" fill="none" stroke="#94a3b8" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>`;
-    o+=pillar+`<g transform="translate(900 0) scale(-1 1)">${pillar}</g>`;
-    o+=`<rect x="170" y="145" width="560" height="427" fill="#7c8aa0" fill-opacity=".05"/>`;
+    o+=`<g data-gloss="sertoli">${pillar}</g><g data-gloss="sertoli" transform="translate(900 0) scale(-1 1)">${pillar}</g>`;
   }
-  if(S.show.btb) o+=`<line x1="168" y1="455" x2="732" y2="455" stroke="#f59e0b" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity=".85"/>`;
+  if(S.show.btb){
+    o+=`<line x1="168" y1="455" x2="732" y2="455" stroke="#f59e0b" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity=".85"/>`;
+    o+=`<line data-gloss="btb" x1="168" y1="455" x2="732" y2="455" stroke="#000" stroke-opacity="0" stroke-width="18"/>`;
+  }
   if(S.show.labels){
-    o+=`<text x="16" y="22">LUMEN</text>`;
-    o+=`<text x="16" y="598" style="fill:#a78bb8">Interstitium: capillaries, Leydig cells (testosterone)</text>`;
-    o+=`<text x="884" y="566" text-anchor="end">Basal lamina</text>`;
-    if(S.show.sertoli) o+=`<text x="112" y="568" text-anchor="middle">Sertoli</text><text x="788" y="568" text-anchor="middle">Sertoli</text>`;
-    if(S.show.btb) o+=`<text x="184" y="449" style="fill:#f59e0b">Blood–testis barrier (tight junctions)</text>`;
-    o+=`<text x="184" y="425">Adluminal compartment</text><text x="184" y="480">Basal compartment</text>`;
+    o+=T(16,22,'LUMEN','lumen');
+    o+=T(16,598,'Interstitium: capillaries, Leydig cells (testosterone)','leydig','style="fill:#a78bb8"');
+    o+=T(884,566,'Basal lamina','lamina','text-anchor="end"');
+    if(S.show.sertoli) o+=T(112,568,'Sertoli','sertoli','text-anchor="middle"')+T(788,568,'Sertoli','sertoli','text-anchor="middle"');
+    if(S.show.btb) o+=T(184,449,'Blood–testis barrier (tight junctions)','btb','style="fill:#f59e0b"');
+    o+=T(184,425,'Adluminal compartment','adluminal')+T(184,480,'Basal compartment','basal');
   }
   return o;
 }
@@ -93,8 +98,8 @@ function mainY(t){
 function frame(t,clk){
   let o=background();
   const y=mainY(t), p=ease(seg(t,.05,.14));
-  o+=cell('sg',450-95*p,535,32-4*p,'diploid',p>.5?'2n':null);
-  if(S.show.labels&&t>.16) o+=`<text class="tag" x="355" y="494" text-anchor="middle" style="fill:#fcd34d">stem cell (renews)</text>`;
+  o+=cell('sg',450-95*p,535,32-4*p,'diploid',p>.5?'2n':null,'stem');
+  if(S.show.labels&&t>.16) o+=`<text class="tag" data-gloss="stem" x="355" y="494" text-anchor="middle" style="fill:#fcd34d">stem cell (renews)</text>`;
   if(t<.14){
     o+=cell('sg',450,y,32-4*p,'diploid',p>.5?null:'2n');
   } else if(t<.30){
@@ -116,24 +121,40 @@ function frame(t,clk){
     X4.forEach((x,i)=>{
       if(s>.75&&t<.97){
         const f=seg(s,.75,1), fade=1-seg(s,.9,1);
-        o+=`<circle cx="${x}" cy="${y+16+80*f}" r="8" fill="#2dd4bf" fill-opacity="${.5*fade}" stroke="#2dd4bf" stroke-opacity="${.6*fade}"/>`;
+        o+=`<circle data-gloss="residual" cx="${x}" cy="${y+16+80*f}" r="8" fill="#2dd4bf" fill-opacity="${.5*fade}" stroke="#2dd4bf" stroke-opacity="${.6*fade}"/>`;
       }
       o+=spermatid(x,y-lift,s,(lift/60)*rots[i],clk,i,st);
     });
     if(S.show.labels&&t<.92) o+=`<text class="tag" x="450" y="${y+46}" text-anchor="middle" style="fill:${stageById(st).col}">${t<.64?'4 × n · 1C':'4 haploid spermatids'}</text>`;
-    if(S.show.labels&&s>.8&&t<.97) o+=`<text x="450" y="${y+110}" text-anchor="middle">residual bodies → phagocytosed by Sertoli cell</text>`;
+    if(S.show.labels&&s>.8&&t<.97) o+=`<text data-gloss="residual" x="450" y="${y+110}" text-anchor="middle">residual bodies → phagocytosed by Sertoli cell</text>`;
   }
   return o;
 }
 
 /* ---- UI + scroll binding ---- */
 const sec=$('#tubule'), svg=$('#stage');
-STAGES.forEach(s=>{
-  const b=document.createElement('button');
-  b.className='chip'; b.dataset.id=s.id; b.textContent=s.name; b.style.borderColor=s.col+'88';
-  b.onclick=()=>scrollToT(s.a+(Math.min(s.b,1)-s.a)*.5);
-  $('#chips').appendChild(b);
-});
+/* ---- lineage tree (like the textbook diagram): highlights the current stage, click = jump ---- */
+(function buildTree(){
+  const N=[ // stage, x, y, text in node, gloss key
+    ['sg',210,26,'2n','spermatogonium'],['sg',312,26,'2n','stem'],
+    ['psc',210,84,'2n','primary_spermatocyte'],
+    ['ssc',170,140,'n','secondary_spermatocyte'],['ssc',250,140,'n','secondary_spermatocyte'],
+    ...[150,190,230,270].map(x=>['rst',x,196,'n','spermatid']),
+    ...[150,190,230,270].map(x=>['spz',x,252,'n','spermatozoon'])];
+  const E=[[210,26,210,84],[222,26,298,26],[210,84,170,140],[210,84,250,140],[170,140,150,196],[170,140,190,196],[250,140,230,196],[250,140,270,196],
+    ...[150,190,230,270].map(x=>[x,196,x,252])];
+  const EL=[['Mitosis',58,'sg'],['Meiosis I',112,'mei1'],['Meiosis II',168,'mei2'],['Spermiogenesis',224,'spg']];
+  const RL=[['Spermatogonium',30],['Primary spermatocyte',88],['Secondary spermatocytes',144],['Spermatids',200],['Spermatozoa',256]];
+  let o=`<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#64748b"/></marker></defs>`;
+  E.forEach(([a,b,c,d])=>{const dx=c-a,dy=d-b,L=Math.hypot(dx,dy);o+=`<line x1="${a+dx/L*13}" y1="${b+dy/L*13}" x2="${c-dx/L*14}" y2="${d-dy/L*14}" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>`;});
+  RL.forEach(([t,y])=>o+=`<text x="4" y="${y}" style="font-size:10px;fill:#8da2b8">${t}</text>`);
+  EL.forEach(([t,y,st])=>o+=`<text class="tl" data-st="${st}" data-jump="${st}" data-gloss="${STAGE_TERM[st]}" x="4" y="${y}" style="font-size:10.5px;font-style:italic;fill:${stageById(st).col}">${t}</text>`);
+  N.forEach(([st,x,y,t,g])=>{const c=stageById(st).col;
+    o+=`<g class="tn" data-st="${st}" data-jump="${st}" data-gloss="${g}"><circle cx="${x}" cy="${y}" r="${g==='stem'?10:12}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="1.6"/><text x="${x}" y="${y+3.5}" text-anchor="middle" style="font-size:9.5px;font-weight:600;fill:${c}">${t}</text></g>`;});
+  o+=`<text x="312" y="48" text-anchor="middle" style="font-size:9.5px;fill:#fcd34d" data-gloss="stem">stem cell ↻</text>`;
+  const t=$('#tree'); t.innerHTML=o;
+  t.addEventListener('click',e=>{const j=e.target.closest('[data-jump]'); if(j){const st=stageById(j.dataset.jump); scrollToT(st.a+(Math.min(st.b,1)-st.a)*.5);}});
+})();
 function range(){return sec.offsetHeight-innerHeight;}
 function scrollToT(t){window.scrollTo({top:sec.offsetTop+t*range(),behavior:'smooth'});}
 function readScroll(){
@@ -153,7 +174,7 @@ function updateInfo(t){
     $('#hName').textContent=st.name; $('#hName').style.color=st.col;
     $('#hProc').textContent=st.proc; $('#hPloidy').textContent=st.ploidy;
     $('#info').innerHTML=`<h2 style="color:${st.col}">${st.name}</h2><div class="sub">${st.proc} · ${st.ploidy}</div><p>${st.text}</p>`;
-    document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===st.id));
+    document.querySelectorAll('#tree [data-st]').forEach(c=>c.classList.toggle('on',c.dataset.st===st.id));
     $('#zoomlink').style.display=(st.id==='spg'||st.id==='spz'||st.id==='rst')?'block':'none';
   }
   if(day!==shownDay){shownDay=day;$('#hDay').innerHTML=`≈ day <b>${day}</b> of ~${HUMAN_DAYS} (human)`;}

@@ -11,9 +11,10 @@
 <nav>
   <b>Spermatogenesis</b>
   <a href="#top">Intro</a>
+  <a href="#overview">Where it happens</a>
   <a href="#tubule">The tubule</a>
   <a href="#sperm">Inside the sperm</a>
-  <a href="#next">Next</a>
+  <a href="#glossary">Glossary</a>
 </nav>
 
 <header class="hero" id="top">
@@ -22,13 +23,26 @@
   <a class="go" href="#tubule">Start scrolling ↓</a>
 </header>
 
+<!-- ============ 0. zoom-out overview ============ -->
+<section id="overview">
+  <h2>Where does it happen?</h2>
+  <p class="lead">Start from the whole testis and zoom in three steps to the tubule wall. Hover anything for its definition.</p>
+  <div class="obar" id="ovBtns">
+    <button data-p="1">1 · Testis</button>
+    <button data-p="2">2 · Tubule cross-section</button>
+    <button data-p="3">3 · Tubule wall</button>
+  </div>
+  <svg id="ovSvg" viewBox="0 0 1200 600" role="img" aria-label="Testis, seminiferous tubule cross-section and wall slice"></svg>
+  <div class="card" style="margin-top:10px"><p id="ovCap" style="margin:0"></p></div>
+</section>
+
 <!-- ============ 1. scroll-driven tubule ============ -->
 <section id="tubule">
   <div class="sticky">
     <div class="hud">
       <span class="name" id="hName"></span>
       <span class="pill">Process: <b id="hProc"></b></span>
-      <span class="pill">Ploidy / DNA: <b id="hPloidy"></b></span>
+      <span class="pill" data-gloss="ploidy">Ploidy / DNA: <b id="hPloidy"></b></span>
       <span class="pill" id="hDay"></span>
     </div>
     <div class="bar" id="bar"><i></i></div>
@@ -37,7 +51,7 @@
       <div class="side">
         <div class="card" id="info"></div>
         <a class="zoomlink" id="zoomlink" href="#sperm">🔬 Inspect the finished sperm in detail ↓</a>
-        <div class="chips" id="chips"></div>
+        <svg id="tree" viewBox="0 0 380 270" role="img" aria-label="Lineage of the germ cells, click to jump"></svg>
         <div class="toggles">
           <label><input type="checkbox" id="tSertoli" checked> Sertoli cells</label>
           <label><input type="checkbox" id="tBtb" checked> Blood–testis barrier</label>
@@ -46,7 +60,7 @@
         </div>
         <div class="hint">
           <button id="auto">▶ Autoplay</button>
-          &nbsp;Scroll to move through time · click a cell to pin its stage ·
+          &nbsp;Scroll to move through time · <b>hover anything for its definition</b> · click a cell to pin its stage ·
           <span style="color:#ff5d8f">■</span> maternal <span style="color:#38bdf8">■</span> paternal chromosomes (2n = 4 here; humans 2n = 46)
         </div>
       </div>
@@ -97,15 +111,20 @@
   </div>
 </section>
 
-<section class="section" id="next">
-  <h2>Next</h2>
-  <p class="lead">Ideas queued up: a "what goes wrong" mode (meiotic arrest, nondisjunction, abnormal sperm morphology), a miRNA-by-stage overlay, quiz mode, and a presenter mode with larger text.</p>
+<section id="glossary">
+  <h2>Glossary</h2>
+  <p class="lead">Everything you can hover over, in one searchable list.</p>
+  <input id="glossFilter" type="search" placeholder="Search terms, e.g. Sertoli, lamina, meiosis…">
+  <div id="glossList"></div>
 </section>
 
 <footer>Schematic diagrams, not to scale. Figures such as durations, mitochondria counts and histone retention are approximate.</footer>
 
 <script src="data.js"></script>
+<script src="tooltip.js"></script>
 <script src="tubule.js"></script>
+<script src="overview.js"></script>
 <script src="sperm.js"></script>
+<script src="glossary.js"></script>
 </body>
 </html>
