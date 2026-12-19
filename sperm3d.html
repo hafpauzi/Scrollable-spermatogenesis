@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D healthy sperm: shape and movement</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="p3d">
 
@@ -20,6 +20,33 @@
 <main class="wrap3d">
   <h1>A healthy sperm in 3D</h1>
   <p class="lead">Drag to rotate, scroll to zoom, right-drag to pan. Hover any part for what it is and how it moves. The beat is shown in slow motion. Tail thickness is exaggerated so the inner parts are visible.</p>
+
+  <section class="two-col">
+    <div class="card">
+      <h2>What a healthy sperm looks like</h2>
+      <p class="sub">Typical textbook / WHO-style criteria (approximate: check the current WHO manual for exact limits).</p>
+      <ul class="check">
+        <li><b>Head:</b> smooth, oval; roughly 4–5.5 µm long and 2.5–3.5 µm wide. No big vacuoles.</li>
+        <li><b>Acrosome:</b> well defined cap covering about 40–70% of the head.</li>
+        <li><b>Midpiece:</b> slender, regular, about the length of the head ×1.5; attached in line with the head axis; no cytoplasmic droplet bigger than a third of the head.</li>
+        <li><b>Tail:</b> single, uncoiled, thinner than the midpiece, about 45 µm (roughly 10× the head length).</li>
+        <li><b>Whole cell:</b> all parts present, no double heads or tails, no sharp bends.</li>
+      </ul>
+      <p class="sub">In a semen analysis, sperm are also graded by movement as progressive, non-progressive or immotile. In the WHO 6th edition (2021) the lower reference limits are roughly 30% progressive motility, 42% total motility and 4% normal forms.</p>
+    </div>
+    <div class="card">
+      <h2>How the tail makes a wave</h2>
+      <ol class="check">
+        <li>Mitochondria in the midpiece (and glycolysis along the tail) make <b>ATP</b>.</li>
+        <li>ATP feeds the <b>dynein arms</b> on the axoneme's nine doublets.</li>
+        <li>Dynein makes neighbouring doublets <b>slide</b>. They are anchored at the base, so the sliding becomes a <b>bend</b>.</li>
+        <li>The two sides of the axoneme take turns, so a <b>wave travels from neck to tip</b>.</li>
+        <li>The outer dense fibres and fibrous sheath <b>stiffen</b> the tail and shape the plane of the beat.</li>
+        <li>The tail's push forward and the head's sway make the sperm <b>swim head-first</b>.</li>
+      </ol>
+      <p class="sub">Tip: tick "Show dynein activity" and watch the colours swap sides.</p>
+    </div>
+  </section>
 
   <div class="grid3d">
     <div class="stage3d">
@@ -78,32 +105,7 @@
 
   <div class="card" id="partInfo" style="margin-top:14px;display:none"></div>
 
-  <section class="two-col">
-    <div class="card">
-      <h2>What a healthy sperm looks like</h2>
-      <p class="sub">Typical textbook / WHO-style criteria (approximate: check the current WHO manual for exact limits).</p>
-      <ul class="check">
-        <li><b>Head:</b> smooth, oval; roughly 4–5.5 µm long and 2.5–3.5 µm wide. No big vacuoles.</li>
-        <li><b>Acrosome:</b> well defined cap covering about 40–70% of the head.</li>
-        <li><b>Midpiece:</b> slender, regular, about the length of the head ×1.5; attached in line with the head axis; no cytoplasmic droplet bigger than a third of the head.</li>
-        <li><b>Tail:</b> single, uncoiled, thinner than the midpiece, about 45 µm (roughly 10× the head length).</li>
-        <li><b>Whole cell:</b> all parts present, no double heads or tails, no sharp bends.</li>
-      </ul>
-      <p class="sub">In a semen analysis, sperm are also graded by movement as progressive, non-progressive or immotile. In the WHO 6th edition (2021) the lower reference limits are roughly 30% progressive motility, 42% total motility and 4% normal forms.</p>
-    </div>
-    <div class="card">
-      <h2>How the tail makes a wave</h2>
-      <ol class="check">
-        <li>Mitochondria in the midpiece (and glycolysis along the tail) make <b>ATP</b>.</li>
-        <li>ATP feeds the <b>dynein arms</b> on the axoneme's nine doublets.</li>
-        <li>Dynein makes neighbouring doublets <b>slide</b>. They are anchored at the base, so the sliding becomes a <b>bend</b>.</li>
-        <li>The two sides of the axoneme take turns, so a <b>wave travels from neck to tip</b>.</li>
-        <li>The outer dense fibres and fibrous sheath <b>stiffen</b> the tail and shape the plane of the beat.</li>
-        <li>The tail's push forward and the head's sway make the sperm <b>swim head-first</b>.</li>
-      </ol>
-      <p class="sub">Tip: tick "Show dynein activity" and watch the colours swap sides.</p>
-    </div>
-  </section>
+
 
   <h2 class="sec3d">Unhealthy sperm</h2>
   <p class="sub" style="margin:0 0 10px">What goes wrong when a part is missing or built badly, and one outside factor (smoking) that is linked to changes in sperm RNA.</p>
@@ -148,10 +150,10 @@
 
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
-<script src="data.js?v=7"></script>
-<script src="genes.js?v=7"></script>
-<script src="sperm3d.js?v=7"></script>
-<script src="sperm3d-ui.js?v=7"></script>
-<script src="smoking.js?v=7"></script>
+<script src="data.js?v=8"></script>
+<script src="genes.js?v=8"></script>
+<script src="sperm3d.js?v=8"></script>
+<script src="sperm3d-ui.js?v=8"></script>
+<script src="smoking.js?v=8"></script>
 </body>
 </html>
