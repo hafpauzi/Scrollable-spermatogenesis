@@ -146,3 +146,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px 60px
 @media(max-width:900px){.smk-cols{grid-template-columns:1fr}}
 
 .tip3d{position:absolute;left:12px;right:12px;top:10px;font-size:14px;color:#cbd7e4;background:rgba(11,18,32,.72);border:1px solid var(--line);border-radius:8px;padding:7px 11px;pointer-events:none}
+.sec3d{margin:26px 0 4px;font-size:22px}
+.dtab{width:100%;border-collapse:collapse;font-size:14.5px}
+.dtab th,.dtab td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.dtab th{color:var(--mute);font-weight:600;font-size:13px}

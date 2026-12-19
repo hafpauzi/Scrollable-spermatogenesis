@@ -71,7 +71,6 @@
           <label><input type="checkbox" data-l="odf" checked> Outer dense fibres</label>
           <label><input type="checkbox" data-l="fs" checked> Fibrous sheath</label>
         </div>
-        <p class="sub" style="margin:6px 0 0">Switch the membrane off to see inside.</p>
         <label style="display:block;margin-top:10px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="smokeTog"> Smoking overlay (2015 study)</label>
         <button id="ar" style="margin-top:8px">▶ Trigger acrosome reaction</button>
       </div>
@@ -107,8 +106,23 @@
     </div>
   </section>
 
+  <h2 class="sec3d">Unhealthy sperm</h2>
+  <p class="sub" style="margin:0 0 10px">What goes wrong when a part is missing or built badly, and one outside factor (smoking) that is linked to changes in sperm RNA.</p>
+  <section class="card" id="defects">
+    <h3 style="margin:0 0 6px">Some known structural defects</h3>
+    <table class="dtab">
+      <tr><th>What you would see</th><th>Part affected</th><th>Genes linked to it</th></tr>
+      <tr><td>Round head, no acrosome (globozoospermia)</td><td>Acrosome</td><td>DPY19L2</td></tr>
+      <tr><td>Head separated from the tail (headless sperm)</td><td>Neck, centrioles</td><td>SUN5, PMFBP1</td></tr>
+      <tr><td>Short, coiled or missing tails (MMAF)</td><td>Axoneme</td><td>DNAH1, CFAP43, CFAP44</td></tr>
+      <tr><td>Bent, stiff tail</td><td>Annulus</td><td>SEPTIN4, SEPTIN12</td></tr>
+      <tr><td>Stumpy tail, weak local energy supply</td><td>Fibrous sheath</td><td>AKAP4</td></tr>
+    </table>
+    <p class="sub" style="margin:6px 0 0">Gene links are from general knowledge, so check them in the papers. Click the matching part on the 3D sperm to see more about its genes.</p>
+  </section>
+
   <section class="card" id="smoke" style="display:none;margin-top:14px">
-    <h2 style="margin:0 0 4px">Smoking and sperm RNA</h2>
+    <h3 style="margin:0 0 4px">Example: smoking and sperm RNA</h3>
     <p class="sub">Pilot study of 8 smokers and 8 non-smokers (<i>Metzler-Guillemain et al. 2015</i>). Sperm carry a few leftover mRNAs and small RNAs. Smoking was linked to higher or lower levels of some of them.</p>
     <div class="smk-how"><b>How to read it:</b> a <b>miRNA</b> is a tiny RNA that turns <i>down</i> the mRNAs it matches. So if a miRNA goes <b>up</b>, its target mRNAs tend to go <b>down</b>; if it goes <b>down</b>, its targets tend to go <b>up</b>. Switch between non-smoker and smoker to watch the bars change.</div>
     <div class="seg" id="smokeSeg" style="margin:8px 0"><button>Non-smoker</button><button>Smoker</button></div>
