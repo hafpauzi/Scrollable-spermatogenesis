@@ -37,13 +37,14 @@ let arOn=false;
 $('#ar').onclick=()=>{arOn=!arOn;arOn?S.startAR():S.resetAR();$('#ar').textContent=arOn?'↺ Reset acrosome':'▶ Trigger acrosome reaction';};
 
 /* ---- hover / click on a part ---- */
-const info=$('#partInfo'); let shown=null;
+const info=$('#partInfo'); let shown=null, smokeOn=false;
 function show(part){
   if(part===shown)return;shown=part;S.setHighlight(part);
   if(!part){info.innerHTML='<span class="sub">Hover or click any part of the sperm to see what it is and how it moves.</span>';return;}
   const P=PARTS[part];
-  info.innerHTML=`<h2 style="color:${P.col}">${P.name}</h2><p>${P.text}</p><p class="mv"><b>How it moves:</b> ${MOTION[part]||''}</p>`;
+  info.innerHTML=`<h2 style="color:${P.col}">${P.name}</h2><p>${P.text}</p><p class="mv"><b>How it moves:</b> ${MOTION[part]||''}</p>`+geneHTML(part,smokeOn);
 }
+window.showPartInfo=(part,pin)=>{shown=null;if(pin)ST.pinned=part;show(part);};
 let pend=null;
 S.dom.addEventListener('pointermove',e=>{
   if(ST.pinned)return;pend=e;
@@ -55,5 +56,7 @@ S.dom.addEventListener('click',e=>{
 });
 S.dom.addEventListener('pointerleave',()=>{if(!ST.pinned)show(null);});
 
+$('#smokeTog').onchange=e=>{smokeOn=e.target.checked;$('#smoke').style.display=smokeOn?'block':'none';
+  if(smokeOn)$('#smoke').scrollIntoView({behavior:'smooth',block:'start'});const k=shown;shown=null;show(k);};
 setMode('active');speedLabel();show(null);
 })();

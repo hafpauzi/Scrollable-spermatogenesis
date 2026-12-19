@@ -165,7 +165,7 @@ function applyFocus(){
 }
 function showPart(id){
   const P=PARTS[id]; if(!P) return;
-  $('#hover').innerHTML=`<b style="color:${P.col}">${P.name}</b>: ${P.text}`;
+  $('#hover').innerHTML=`<b style="color:${P.col}">${P.name}</b>: ${P.text}`+(window.geneHTML?geneHTML(id,false):'');
 }
 function regionAtX(x){return x<X.head1?'head':x<X.neck1?'neck':x<X.ann1?'mid':x<X.prin1?'principal':'end';}
 
