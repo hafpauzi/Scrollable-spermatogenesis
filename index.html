@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spermatogenesis: an interactive visual guide</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <b>Spermatogenesis</b>
+  <a href="#top">Intro</a>
+  <a href="#tubule">The tubule</a>
+  <a href="#sperm">Inside the sperm</a>
+  <a href="#next">Next</a>
+</nav>
+
+<header class="hero" id="top">
+  <h1>How a sperm is made</h1>
+  <p>Scroll through ~74 days of spermatogenesis inside a seminiferous tubule, then zoom into a mature sperm to see where the DNA, RNA and mitochondria sit.</p>
+  <a class="go" href="#tubule">Start scrolling ↓</a>
+</header>
+
+<!-- ============ 1. scroll-driven tubule ============ -->
+<section id="tubule">
+  <div class="sticky">
+    <div class="hud">
+      <span class="name" id="hName"></span>
+      <span class="pill">Process: <b id="hProc"></b></span>
+      <span class="pill">Ploidy / DNA: <b id="hPloidy"></b></span>
+      <span class="pill" id="hDay"></span>
+    </div>
+    <div class="bar" id="bar"><i></i></div>
+    <div class="cols">
+      <div class="svgbox"><svg id="stage" viewBox="0 0 900 620" role="img" aria-label="Spermatogenesis in the seminiferous tubule"></svg></div>
+      <div class="side">
+        <div class="card" id="info"></div>
+        <a class="zoomlink" id="zoomlink" href="#sperm">🔬 Inspect the finished sperm in detail ↓</a>
+        <div class="chips" id="chips"></div>
+        <div class="toggles">
+          <label><input type="checkbox" id="tSertoli" checked> Sertoli cells</label>
+          <label><input type="checkbox" id="tBtb" checked> Blood–testis barrier</label>
+          <label><input type="checkbox" id="tChrom" checked> Chromosomes</label>
+          <label><input type="checkbox" id="tLabels" checked> Labels</label>
+        </div>
+        <div class="hint">
+          <button id="auto">▶ Autoplay</button>
+          &nbsp;Scroll to move through time · click a cell to pin its stage ·
+          <span style="color:#ff5d8f">■</span> maternal <span style="color:#38bdf8">■</span> paternal chromosomes (2n = 4 here; humans 2n = 46)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. sperm explorer ============ -->
+<section id="sperm">
+  <h2>Inside the sperm</h2>
+  <p class="lead">Click any region (or use the buttons) to zoom in. Hover a structure for details, click an item in the list to spotlight it, and use the layers to peel the cell apart.</p>
+
+  <div class="rbar">
+    <button data-r="whole">Whole sperm</button>
+    <button data-r="head">Head</button>
+    <button data-r="neck">Neck</button>
+    <button data-r="mid">Midpiece</button>
+    <button data-r="principal">Principal piece</button>
+    <button data-r="end">End piece</button>
+  </div>
+
+  <svg id="spermSvg" viewBox="0 30 1300 500" role="img" aria-label="Labelled sperm anatomy, zoomable"></svg>
+
+  <div class="toggles" id="layers" style="margin-top:10px">
+    <label><input type="checkbox" data-l="membrane" checked> Membrane</label>
+    <label><input type="checkbox" data-l="acrosome" checked> Acrosome</label>
+    <label><input type="checkbox" data-l="dna" checked> DNA</label>
+    <label><input type="checkbox" data-l="rna" checked> RNA</label>
+    <label><input type="checkbox" data-l="centriole" checked> Centrioles</label>
+    <label><input type="checkbox" data-l="mito" checked> Mitochondria</label>
+    <label><input type="checkbox" data-l="axo" checked> Axoneme &amp; fibres</label>
+    <label><input type="checkbox" data-l="fs" checked> Fibrous sheath</label>
+  </div>
+
+  <div class="hover" id="hover"></div>
+
+  <div class="explorer">
+    <div class="card">
+      <h2 id="rTitle"></h2>
+      <div class="sub" id="rSize"></div>
+      <p id="rText"></p>
+      <ul class="plist" id="plist"></ul>
+    </div>
+    <div class="card xs" id="xs">
+      <svg id="xsSvg" viewBox="0 0 200 200"></svg>
+      <div class="sub" id="xsLabel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="next">
+  <h2>Next</h2>
+  <p class="lead">Ideas queued up: a "what goes wrong" mode (meiotic arrest, nondisjunction, abnormal sperm morphology), a miRNA-by-stage overlay, quiz mode, and a presenter mode with larger text.</p>
+</section>
+
+<footer>Schematic diagrams, not to scale. Figures such as durations, mitochondria counts and histone retention are approximate.</footer>
+
+<script src="js/data.js"></script>
+<script src="js/tubule.js"></script>
+<script src="js/sperm.js"></script>
+</body>
+</html>
