@@ -40,7 +40,8 @@ $('#ar').onclick=()=>{arOn=!arOn;arOn?S.startAR():S.resetAR();$('#ar').textConte
 const info=$('#partInfo'); let shown=null, smokeOn=false;
 function show(part){
   if(part===shown)return;shown=part;S.setHighlight(part);
-  if(!part){info.innerHTML='<span class="sub">Hover or click any part of the sperm to see what it is and how it moves.</span>';return;}
+  if(!part){info.style.display='none';$('#tip3d').style.display='block';return;}
+  info.style.display='block';$('#tip3d').style.display='none';
   const P=PARTS[part];
   info.innerHTML=`<h2 style="color:${P.col}">${P.name}</h2><p>${P.text}</p><p class="mv"><b>How it moves:</b> ${MOTION[part]||''}</p>`+geneHTML(part,smokeOn);
 }

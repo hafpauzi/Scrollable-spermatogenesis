@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D healthy sperm: shape and movement</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="p3d">
 
@@ -25,6 +25,7 @@
     <div class="stage3d">
       <div id="view3d"></div>
       <div class="hint3d">drag = rotate · scroll = zoom · right-drag = pan</div>
+      <div class="tip3d" id="tip3d">Hover or click any part of the sperm to see what it is and how it moves.</div>
     </div>
 
     <aside class="side3d">
@@ -77,21 +78,7 @@
     </aside>
   </div>
 
-  <div class="card" id="partInfo" style="margin-top:14px"></div>
-
-  <section class="card" id="smoke" style="display:none;margin-top:14px">
-    <h2 style="margin:0 0 4px">Smoking and sperm RNA</h2>
-    <p class="sub">Pilot study of 8 smokers and 8 non-smokers (<i>Metzler-Guillemain et al. 2015</i>). Sperm carry a few leftover mRNAs and small RNAs. Smoking was linked to higher or lower levels of some of them.</p>
-    <div class="smk-how"><b>How to read it:</b> a <b>miRNA</b> is a tiny RNA that turns <i>down</i> the mRNAs it matches. So if a miRNA goes <b>up</b>, its target mRNAs tend to go <b>down</b>; if it goes <b>down</b>, its targets tend to go <b>up</b>. Switch between non-smoker and smoker to watch the bars change.</div>
-    <div class="seg" id="smokeSeg" style="margin:8px 0"><button>Non-smoker</button><button>Smoker</button></div>
-    <div id="smokeMap"></div>
-    <p class="sub" id="smokeCap"></p>
-    <div class="smk-cols">
-      <div><b>Click a gene</b><div id="smokeList" class="seg" style="margin-top:6px"></div></div>
-      <div id="smokeDetail" class="card" style="margin:0"></div>
-    </div>
-    <div class="smk-warn"><b>Keep in mind:</b> a small pilot (6 vs 5 men on the mRNA arrays); p-values are uncorrected; miRNA-to-mRNA links are TargetScan <i>predictions</i>, and the authors say a biological link was not demonstrated. Smokers and non-smokers did not differ in motility, although smokers had fewer normal forms. The paper reports 15 differing mRNAs in total; only the six it highlights are shown.</div>
-  </section>
+  <div class="card" id="partInfo" style="margin-top:14px;display:none"></div>
 
   <section class="two-col">
     <div class="card">
@@ -119,16 +106,31 @@
       <p class="sub">Tip: tick "Show dynein activity" and watch the colours swap sides.</p>
     </div>
   </section>
+
+  <section class="card" id="smoke" style="display:none;margin-top:14px">
+    <h2 style="margin:0 0 4px">Smoking and sperm RNA</h2>
+    <p class="sub">Pilot study of 8 smokers and 8 non-smokers (<i>Metzler-Guillemain et al. 2015</i>). Sperm carry a few leftover mRNAs and small RNAs. Smoking was linked to higher or lower levels of some of them.</p>
+    <div class="smk-how"><b>How to read it:</b> a <b>miRNA</b> is a tiny RNA that turns <i>down</i> the mRNAs it matches. So if a miRNA goes <b>up</b>, its target mRNAs tend to go <b>down</b>; if it goes <b>down</b>, its targets tend to go <b>up</b>. Switch between non-smoker and smoker to watch the bars change.</div>
+    <div class="seg" id="smokeSeg" style="margin:8px 0"><button>Non-smoker</button><button>Smoker</button></div>
+    <div id="smokeMap"></div>
+    <p class="sub" id="smokeCap"></p>
+    <div class="smk-cols">
+      <div><b>Click a gene</b><div id="smokeList" class="seg" style="margin-top:6px"></div></div>
+      <div id="smokeDetail" class="card" style="margin:0"></div>
+    </div>
+    <div class="smk-warn"><b>Keep in mind:</b> a small pilot (6 vs 5 men on the mRNA arrays); p-values are uncorrected; miRNA-to-mRNA links are TargetScan <i>predictions</i>, and the authors say a biological link was not demonstrated. Smokers and non-smokers did not differ in motility, although smokers had fewer normal forms. The paper reports 15 differing mRNAs in total; only the six it highlights are shown.</div>
+  </section>
+
 </main>
 
 <footer>Schematic model for learning, not to scale. Beat frequency, amplitude and swimming speed are approximate.</footer>
 
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
-<script src="data.js?v=5"></script>
-<script src="genes.js?v=5"></script>
-<script src="sperm3d.js?v=5"></script>
-<script src="sperm3d-ui.js?v=5"></script>
-<script src="smoking.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="genes.js?v=6"></script>
+<script src="sperm3d.js?v=6"></script>
+<script src="sperm3d-ui.js?v=6"></script>
+<script src="smoking.js?v=6"></script>
 </body>
 </html>

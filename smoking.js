@@ -2,16 +2,16 @@
 (function(){
 const box=document.getElementById('smokeMap'); if(!box) return;
 const NS='http://www.w3.org/2000/svg';
-const RED='#fb7185', GRN='#4ade80';
+const UPC='#4ade80', DNC='#fb7185';   // up = green, down = red
 
 /* schematic levels 0..1 (NOT data): [non-smoker, smoker] */
 const LV={'miR-23b':[.3,.8],'miR-520d-3p':[.8,.35],'other':[.3,.7],
   ODZ3:[.8,.45],B3GAT3:[.8,.45],CNGB1:[.8,.45],PKD2:[.35,.8],HNRNPL:[.8,.5],OASL:[.8,.5]};
 
 const nodes={
-  'miR-23b':{x:20,y:95,w:170,kind:'mir',lab:'miR-23b  ▲ in smokers'},
-  'miR-520d-3p':{x:20,y:255,w:170,kind:'mir',lab:'miR-520d-3p  ▼ in smokers'},
-  'other':{x:20,y:340,w:170,kind:'mir',lab:'other miRNA(s)  ▲',dash:1},
+  'miR-23b':{x:20,y:95,w:170,kind:'mir',lab:'miR-23b ',ar:'▲',after:' in smokers'},
+  'miR-520d-3p':{x:20,y:255,w:170,kind:'mir',lab:'miR-520d-3p ',ar:'▼',after:' in smokers'},
+  'other':{x:20,y:340,w:170,kind:'mir',lab:'other miRNA(s) ',ar:'▲',after:'',dash:1},
   ODZ3:{x:470,y:40,w:200,kind:'gene'},B3GAT3:{x:470,y:95,w:200,kind:'gene'},CNGB1:{x:470,y:150,w:200,kind:'gene'},
   PKD2:{x:470,y:255,w:200,kind:'gene'},HNRNPL:{x:470,y:325,w:200,kind:'gene'},OASL:{x:470,y:375,w:200,kind:'gene'}
 };
@@ -41,7 +41,8 @@ Object.keys(nodes).forEach(k=>{
   const bar=el('rect',{x:n.x+2,y:n.y+H-8,width:0,height:6,rx:3,fill:'#94a3b8'},g);
   bar.style.transition='width .6s,fill .6s'; bars[k]=bar;
   const t=el('text',{x:n.x+8,y:n.y+16,fill:'#e2e8f0','font-size':12.5},g);
-  t.textContent=n.kind==='gene'?k:n.lab; n.t=t;
+  if(n.kind==='gene'){t.textContent=k;}else{t.textContent=n.lab;const a=el('tspan',{fill:n.ar==='▲'?UPC:DNC,'font-weight':700},t);a.textContent=n.ar;const z=el('tspan',{},t);z.textContent=n.after;}
+  n.t=t;
   if(n.kind==='gene'){const ar=el('text',{x:n.x+n.w-8,y:n.y+17,'text-anchor':'end','font-size':14,'font-weight':700},g);n.ar=ar;}
 });
 el('text',{x:20,y:20,fill:'#94a3b8','font-size':11.5},svg).textContent='miRNA (a small RNA that switches genes down)';
@@ -52,12 +53,12 @@ function draw(){
   Object.keys(nodes).forEach(k=>{
     const n=nodes[k], v=LV[k][state], w=Math.max(4,(n.w-4)*v);
     bars[k].style.width=w+'px';
-    if(n.kind==='mir'){const up=(k==='miR-520d-3p')?state===0:state===1; bars[k].setAttribute('fill',(LV[k][1]>LV[k][0])?(state?RED:'#94a3b8'):(state?GRN:'#94a3b8'));}
+    if(n.kind==='mir'){const up=(k==='miR-520d-3p')?state===0:state===1; bars[k].setAttribute('fill',(LV[k][1]>LV[k][0])?(state?UPC:'#94a3b8'):(state?DNC:'#94a3b8'));}
     else{
       const diff=LV[k][1]-LV[k][0], d=state?(diff>0?'up':'down'):null;
-      bars[k].setAttribute('fill',d==='up'?RED:d==='down'?GRN:'#94a3b8');
+      bars[k].setAttribute('fill',d==='up'?UPC:d==='down'?DNC:'#94a3b8');
       n.ar.textContent=d==='up'?'▲':d==='down'?'▼':'';
-      n.ar.setAttribute('fill',d==='up'?RED:GRN);
+      n.ar.style.fill=(d==='up'?UPC:DNC);
     }
   });
   links.forEach(([a,b])=>{
@@ -75,13 +76,13 @@ document.querySelectorAll('#smokeSeg button').forEach((b,i)=>b.onclick=()=>{stat
 /* gene list + detail */
 const list=document.getElementById('smokeList'), det=document.getElementById('smokeDetail');
 list.innerHTML=Object.keys(SMOKE.genes).map(k=>{const v=SMOKE.genes[k];
-  return `<button data-g="${k}"><b>${k}</b> <span style="color:${v.dir==='up'?RED:GRN}">${v.dir==='up'?'▲':'▼'}</span></button>`}).join('');
+  return `<button data-g="${k}"><b>${k}</b> <span style="color:${v.dir==='up'?UPC:DNC}">${v.dir==='up'?'▲':'▼'}</span></button>`}).join('');
 function showGene(k){
   sel=k; const v=SMOKE.genes[k];
   const mir=v.mir?`Predicted target of <b>${v.mir}</b>${SMOKE.mirs[v.mir].dir==='up'?' (higher in smokers)':' (lower in smokers)'}.`
     :'Its miRNA partner is shown in Figure 5 of the paper; I could not read it reliably from the figure, so check the original.';
   det.innerHTML=`<h3 style="margin:0 0 4px">${v.name}</h3>
-    <p style="margin:0 0 6px"><span style="color:${v.dir==='up'?RED:GRN}"><b>${v.dir==='up'?'▲ Higher':'▼ Lower'} in smokers</b></span> · uncorrected p = ${v.p}</p>
+    <p style="margin:0 0 6px"><span style="color:${v.dir==='up'?UPC:DNC}"><b>${v.dir==='up'?'▲ Higher':'▼ Lower'} in smokers</b></span> · uncorrected p = ${v.p}</p>
     <p style="margin:0 0 6px">${v.fn}</p><p style="margin:0 0 6px">${mir}</p>
     ${v.part?`<p class="sub" style="margin:0"><a href="#" id="smokeGo">Show on the 3D sperm ↑</a> (the paper does not show where in human sperm PKD2 sits; this marks the tail membrane as a guide).</p>`
       :`<p class="sub" style="margin:0">The paper does not place this gene on a specific sperm part, so it is not drawn on the model.</p>`}`;
