@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D healthy sperm: shape and movement</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="p3d">
+
+<nav>
+  <b>Spermatogenesis</b>
+  <a href="index.html#overview">Where it happens</a>
+  <a href="index.html#tubule">The tubule</a>
+  <a href="index.html#sperm">Inside the sperm (2D)</a>
+  <a href="sperm3d.html" class="on">3D sperm</a>
+  <a href="index.html#glossary">Glossary</a>
+</nav>
+
+<main class="wrap3d">
+  <h1>A healthy sperm in 3D</h1>
+  <p class="lead">Drag to rotate, scroll to zoom, right-drag to pan. Hover any part for what it is and how it moves. The beat is shown in slow motion. Tail thickness is exaggerated so the inner parts are visible.</p>
+
+  <div class="grid3d">
+    <div class="stage3d">
+      <div id="view3d"></div>
+      <div class="hint3d">drag = rotate · scroll = zoom · right-drag = pan</div>
+    </div>
+
+    <aside class="side3d">
+      <div class="card">
+        <h3>Swimming pattern</h3>
+        <div class="seg" id="modes">
+          <button data-m="active">Progressive</button>
+          <button data-m="hyper">Hyperactivated</button>
+          <button data-m="dead">Immotile</button>
+        </div>
+        <p class="sub" id="modeText" style="margin:8px 0 0"></p>
+        <label class="row">Slow motion <input type="range" id="speed" min="0.02" max="1" step="0.01" value="0.12"></label>
+        <div class="sub" id="speedLabel"></div>
+        <div class="checks">
+          <label><input type="checkbox" id="swim" checked> Swim forward (water streams past)</label>
+          <label><input type="checkbox" id="helix"> 3D helical beat (instead of flat)</label>
+          <label><input type="checkbox" id="act"> Show dynein activity</label>
+          <label><input type="checkbox" id="atp"> Show ATP flow</label>
+          <label><input type="checkbox" id="spin"> Auto-rotate view</label>
+        </div>
+        <div class="sub" id="actKey" style="display:none;margin-top:6px"><span style="color:#ff7a1a">■</span> doublets on the outside of the bend · <span style="color:#38bdf8">■</span> on the inside. The two sides slide in opposite directions and swap as the wave passes.</div>
+      </div>
+
+      <div class="card">
+        <h3>Fly to</h3>
+        <div class="seg" id="regions">
+          <button data-r="whole" class="on">Whole</button><button data-r="head">Head</button><button data-r="neck">Neck</button>
+          <button data-r="mid">Midpiece</button><button data-r="principal">Principal piece</button><button data-r="end">End piece</button>
+        </div>
+        <div style="margin-top:8px"><b id="regTitle">Whole sperm</b> <span class="sub" id="regSize">~55–60 µm total</span></div>
+        <p class="sub" id="regText" style="margin:4px 0 0">Click a button to zoom in.</p>
+      </div>
+
+      <div class="card">
+        <h3>Layers</h3>
+        <div class="checks two" id="layers">
+          <label><input type="checkbox" data-l="membrane" checked> Membrane</label>
+          <label><input type="checkbox" data-l="acrosome" checked> Acrosome</label>
+          <label><input type="checkbox" data-l="dna" checked> Nucleus (DNA)</label>
+          <label><input type="checkbox" data-l="centrioles" checked> Centrioles</label>
+          <label><input type="checkbox" data-l="mito" checked> Mitochondria</label>
+          <label><input type="checkbox" data-l="axo" checked> Axoneme</label>
+          <label><input type="checkbox" data-l="odf" checked> Outer dense fibres</label>
+          <label><input type="checkbox" data-l="fs" checked> Fibrous sheath</label>
+        </div>
+        <p class="sub" style="margin:6px 0 0">Switch the membrane off to see inside.</p>
+        <button id="ar" style="margin-top:8px">▶ Trigger acrosome reaction</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="card" id="partInfo" style="margin-top:14px"></div>
+
+  <section class="two-col">
+    <div class="card">
+      <h2>What a healthy sperm looks like</h2>
+      <p class="sub">Typical textbook / WHO-style criteria (approximate: check the current WHO manual for exact limits).</p>
+      <ul class="check">
+        <li><b>Head:</b> smooth, oval; roughly 4–5.5 µm long and 2.5–3.5 µm wide. No big vacuoles.</li>
+        <li><b>Acrosome:</b> well defined cap covering about 40–70% of the head.</li>
+        <li><b>Midpiece:</b> slender, regular, about the length of the head ×1.5; attached in line with the head axis; no cytoplasmic droplet bigger than a third of the head.</li>
+        <li><b>Tail:</b> single, uncoiled, thinner than the midpiece, about 45 µm (roughly 10× the head length).</li>
+        <li><b>Whole cell:</b> all parts present, no double heads or tails, no sharp bends.</li>
+      </ul>
+      <p class="sub">In a semen analysis, sperm are also graded by movement as progressive, non-progressive or immotile. In the WHO 6th edition (2021) the lower reference limits are roughly 30% progressive motility, 42% total motility and 4% normal forms.</p>
+    </div>
+    <div class="card">
+      <h2>How the tail makes a wave</h2>
+      <ol class="check">
+        <li>Mitochondria in the midpiece (and glycolysis along the tail) make <b>ATP</b>.</li>
+        <li>ATP feeds the <b>dynein arms</b> on the axoneme's nine doublets.</li>
+        <li>Dynein makes neighbouring doublets <b>slide</b>. They are anchored at the base, so the sliding becomes a <b>bend</b>.</li>
+        <li>The two sides of the axoneme take turns, so a <b>wave travels from neck to tip</b>.</li>
+        <li>The outer dense fibres and fibrous sheath <b>stiffen</b> the tail and shape the plane of the beat.</li>
+        <li>The tail's push forward and the head's sway make the sperm <b>swim head-first</b>.</li>
+      </ol>
+      <p class="sub">Tip: tick "Show dynein activity" and watch the colours swap sides.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Schematic model for learning, not to scale. Beat frequency, amplitude and swimming speed are approximate.</footer>
+
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="data.js?v=4"></script>
+<script src="sperm3d.js?v=4"></script>
+<script src="sperm3d-ui.js?v=4"></script>
+</body>
+</html>

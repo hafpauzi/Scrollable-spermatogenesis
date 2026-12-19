@@ -147,3 +147,26 @@ GLOSS.epi_head={t:'Head of the epididymis', g:1, d:'Receives sperm from the effe
 GLOSS.epi_body={t:'Body of the epididymis', g:1, d:'Sperm keep maturing as they travel along the tightly coiled duct, gaining the ability to swim. The whole epididymis is one tube several metres long, folded up very compactly.'};
 GLOSS.epi_tail={t:'Tail of the epididymis', g:1, d:'Stores mature sperm until ejaculation, then continues as the vas deferens.'};
 const STAGE_TERM = {sg:'spermatogonium',psc:'primary_spermatocyte',mei1:'meiosis1',ssc:'secondary_spermatocyte',mei2:'meiosis2',rst:'spermatid',spg:'spermiogenesis',spz:'spermatozoon'};
+
+/* ---------- 3D page: extra part info + how each part MOVES ---------- */
+PARTS.membrane = {name:'Plasma membrane', layer:'membrane', col:'#cbd5e1',
+  text:'The cell surface. Over the head it is specialised for fusing with the egg; along the tail it carries ion channels (e.g. CatSper calcium channels in the principal piece) that switch on hyperactivated swimming.'};
+const MOTION = {
+  membrane:'Flexes passively with the tail. It carries signals: calcium entering through CatSper channels is what switches the beat from the regular pattern to the hyperactivated one.',
+  acrosome:'Does not move while swimming. Only at the egg coat does its membrane fuse with the cell membrane and release the enzymes (the acrosome reaction). Use the button to see it.',
+  dna:'Rides along as cargo. The head is carried by the tail: it sways side to side and rolls slightly as each bend passes the neck.',
+  centrioles:'Fixed anchor point. The distal centriole is the base the axoneme grows from, so all the bending starts here and travels toward the tip.',
+  mito:'Stays still as a rigid sleeve and makes ATP by oxidative phosphorylation. The midpiece bends very little because the sheath and dense fibres make it stiff.',
+  annulus:'Stays put as a ring marking the end of the midpiece. Past it, the tail becomes much more flexible and the beat grows in size.',
+  odf:'Passive stiffening. The outer dense fibres give the tail springiness so it recoils after each bend, and they protect it from shear.',
+  axo:'The motor. Dynein arms use ATP to push neighbouring doublets past each other. Because the doublets are anchored at the base, the sliding turns into bending. Doublets on opposite sides take turns, so a wave travels from neck to tip. Tick "Show dynein activity" to see which side is working.',
+  fs:'Passive scaffold. The rib-and-column cage limits how the tail can bend and helps fix the plane of the beat. It also anchors enzymes that make ATP locally by glycolysis.'
+};
+const MODES = {
+  active:{name:'Progressive (activated)', f:12, A:.55, wl:34, bias:0,
+    text:'The regular, symmetric wave of a healthy swimmer: about 10–15 beats per second, one smooth wave along the tail, driving the sperm forward in a fairly straight line.'},
+  hyper:{name:'Hyperactivated', f:6, A:1.05, wl:26, bias:.28,
+    text:'After capacitation, calcium entry through CatSper makes the beat slower, much bigger and asymmetric (whip-like). The head swings widely, which helps the sperm push through mucus and the egg coat.'},
+  dead:{name:'Immotile', f:0, A:0, wl:34, bias:0,
+    text:'No beat at all. If a sample is mostly like this (and the cells are dead or the axoneme is faulty) the man is asthenozoospermic.'}
+};
