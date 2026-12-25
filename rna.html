@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How genes, mRNA and miRNA work</title>
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body class="p3d">
+
+<nav>
+  <b>Spermatogenesis</b>
+  <a href="index.html#overview">Where it happens</a>
+  <a href="index.html#tubule">The tubule</a>
+  <a href="index.html#sperm">Inside the sperm (2D)</a>
+  <a href="sperm3d.html">3D sperm</a>
+  <a href="rna.html" class="on">How genes work</a>
+  <a href="index.html#glossary">Glossary</a>
+</nav>
+
+<main class="wrap3d rna">
+  <h1>From gene to protein, and how a miRNA turns it down</h1>
+  <p class="lead">Nine short animations. Click a step, press Next, or use the arrow keys. Colours stay the same all the way through:
+    <span class="k" style="background:#38bdf8"></span> DNA
+    <span class="k" style="background:#fb923c"></span> mRNA
+    <span class="k" style="background:#5eead4"></span> protein
+    <span class="k" style="background:#c084fc"></span> miRNA
+    <span class="k" style="background:#fcd34d"></span> machines (polymerase, ribosome)</p>
+
+  <div class="steps" id="steps"></div>
+
+  <div class="card scene">
+    <div class="scenehead"><b id="stTitle"></b><span class="sub" id="stStatus"></span></div>
+    <svg id="scene" viewBox="0 0 900 420" role="img" aria-label="animation"></svg>
+    <div id="ctlPlay" class="ctl" style="display:none"></div>
+    <div id="ctlStage" class="ctl" style="display:none"></div>
+    <div class="navbtns">
+      <button id="prev">◀ Back</button>
+      <button id="pp">⏸ Pause</button>
+      <button id="next">Next ▶</button>
+    </div>
+  </div>
+
+  <div class="card cap"><p id="stCap" style="margin:0"></p><p id="stSperm" class="inspermp" style="display:none"></p></div>
+
+  <section class="two-col">
+    <div class="card">
+      <h2>Words in plain language</h2>
+      <table class="dtab">
+        <tr><td><b>DNA</b></td><td>The cookbook, kept safe in the nucleus.</td></tr>
+        <tr><td><b>Gene</b></td><td>One recipe: a stretch of DNA that says how to make one thing.</td></tr>
+        <tr><td><b>mRNA</b></td><td>A disposable photocopy of one recipe, carried out to the kitchen.</td></tr>
+        <tr><td><b>Protein</b></td><td>The finished dish. It builds, speeds up reactions or opens gates.</td></tr>
+        <tr><td><b>Transcription</b></td><td>Copying a gene (DNA) into mRNA.</td></tr>
+        <tr><td><b>Translation</b></td><td>Reading the mRNA to build a protein.</td></tr>
+        <tr><td><b>miRNA</b></td><td>A tiny RNA (about 22 letters) that makes no protein. It guides a silencing machine to matching mRNAs.</td></tr>
+        <tr><td><b>RISC / Argonaute</b></td><td>The silencing machine that carries the miRNA.</td></tr>
+        <tr><td><b>Seed</b></td><td>Letters 2 to 8 of the miRNA. They do most of the matching.</td></tr>
+        <tr><td><b>3′ UTR</b></td><td>The untranslated tail of an mRNA, where miRNAs usually land.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Common mix-ups</h2>
+      <ol class="check">
+        <li><b>Gene, mRNA and protein are three different things.</b> The gene is DNA, the mRNA is a copy, the protein is the product.</li>
+        <li><b>miRNAs do not make proteins.</b> They only turn other mRNAs down.</li>
+        <li><b>A miRNA going up usually means its targets go down</b> (and the reverse). But the effect on each gene is often small.</li>
+        <li><b>mRNA level is not protein level.</b> A miRNA can lower the protein without removing much mRNA. Measuring one does not tell you the other.</li>
+        <li><b>One miRNA can hit hundreds of mRNAs, and one mRNA can be hit by many miRNAs.</b> That is why a computer prediction is not proof.</li>
+      </ol>
+      <p class="sub">Back to the <a href="sperm3d.html">3D sperm and smoking paper</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Schematic teaching model: not to scale. Numbers in the playground are a toy model, not measurements.</footer>
+<script src="rna.js?v=10"></script>
+</body>
+</html>

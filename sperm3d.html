@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D healthy sperm: shape and movement</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="p3d">
 
@@ -14,6 +14,7 @@
   <a href="index.html#tubule">The tubule</a>
   <a href="index.html#sperm">Inside the sperm (2D)</a>
   <a href="sperm3d.html" class="on">3D sperm</a>
+  <a href="rna.html">How genes work</a>
   <a href="index.html#glossary">Glossary</a>
 </nav>
 
@@ -133,15 +134,28 @@
     <h3 style="margin:0 0 2px">Sperm mRNAs and microRNAs as candidate markers for the impact of toxicants on human spermatogenesis: an application to tobacco smoking</h3>
     <div class="sub" style="margin-bottom:6px">Metzler-Guillemain et al., 2015</div>
     <p class="sub">Pilot study of 8 smokers and 8 non-smokers (<i>Metzler-Guillemain et al. 2015</i>). Sperm carry a few leftover mRNAs and small RNAs. Smoking was linked to higher or lower levels of some of them.</p>
-    <div class="smk-how"><b>How to read it:</b> a <b>miRNA</b> is a tiny RNA that turns <i>down</i> the mRNAs it matches. So if a miRNA goes <b>up</b>, its target mRNAs tend to go <b>down</b>; if it goes <b>down</b>, its targets tend to go <b>up</b>. Switch between non-smoker and smoker to watch the bars change.</div>
+    <div class="smk-how"><b>How to read it:</b> a <b>miRNA</b> is a tiny RNA that turns <i>down</i> the mRNAs it matches. So if a miRNA goes <b>up</b>, its target mRNAs tend to go <b>down</b>; if it goes <b>down</b>, its targets tend to go <b>up</b>. Green ▲ = higher in smokers, red ▼ = lower in smokers. New to this? <a href="rna.html">See how genes, mRNA and miRNA work</a>.</div>
+
+    <h4 class="sm-h">1. The simplified story</h4>
+    <p class="sub" style="margin:0 0 6px">Six of the most discussed miRNA-to-mRNA pairs. Switch between non-smoker and smoker to watch the bars change. The full list is in parts 2 and 3.</p>
     <div class="seg" id="smokeSeg" style="margin:8px 0"><button>Non-smoker</button><button>Smoker</button></div>
     <div id="smokeMap"></div>
     <p class="sub" id="smokeCap"></p>
+
+    <h4 class="sm-h">2. All 23 miRNAs that differed (Table 5)</h4>
+    <p class="sub" style="margin:0 0 6px">Of 522 miRNAs detected, 23 differed between smokers and non-smokers (16 higher, 7 lower), with array p-values from 0.004 to 0.094. Only three could be confirmed by RT-qPCR. A <b>teal outline</b> marks the 11 with a predicted target among the named genes. Click any miRNA.</p>
+    <div id="smokeMirs" class="mirs"></div>
+
+    <h4 class="sm-h">3. Which miRNA is predicted to hit which gene (Figure 5, redrawn)</h4>
+    <p class="sub" style="margin:0 0 6px">● = predicted target and the directions are opposite, as repression would give. ○ = predicted target but the directions are the <i>same</i>. (The ● and ○ colouring is my addition; the paper only shows black boxes.) Click a gene, a miRNA or a cell.</p>
+    <div class="mscroll"><div id="smokeMatrix"></div></div>
+
+    <h4 class="sm-h">Details</h4>
     <div class="smk-cols">
       <div><b>Click a gene</b><div id="smokeList" class="seg" style="margin-top:6px"></div></div>
       <div id="smokeDetail" class="card" style="margin:0"></div>
     </div>
-    <div class="smk-warn"><b>Keep in mind:</b> a small pilot (6 vs 5 men on the mRNA arrays); p-values are uncorrected; miRNA-to-mRNA links are TargetScan <i>predictions</i>, and the authors say a biological link was not demonstrated. Smokers and non-smokers did not differ in motility, although smokers had fewer normal forms. The paper reports 15 differing mRNAs in total; only the six it highlights are shown.</div>
+    <div class="smk-warn"><b>Keep in mind:</b> a small pilot (8 vs 8 men; the mRNA arrays used 6 vs 5 and the miRNA arrays 4 vs 4). All p-values are uncorrected. The miRNA-to-mRNA links are TargetScan <i>predictions</i>, and the authors say a biological link was not demonstrated. Smokers and non-smokers did not differ in motility, although smokers had fewer normal forms. The paper reports 15 differing mRNAs: the 9 named genes are shown here, and 6 unannotated transcripts are left out.</div>
   </section>
 
 </main>
@@ -150,10 +164,10 @@
 
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
-<script src="data.js?v=8"></script>
-<script src="genes.js?v=8"></script>
-<script src="sperm3d.js?v=8"></script>
-<script src="sperm3d-ui.js?v=8"></script>
-<script src="smoking.js?v=8"></script>
+<script src="data.js?v=10"></script>
+<script src="genes.js?v=10"></script>
+<script src="sperm3d.js?v=10"></script>
+<script src="sperm3d-ui.js?v=10"></script>
+<script src="smoking.js?v=10"></script>
 </body>
 </html>

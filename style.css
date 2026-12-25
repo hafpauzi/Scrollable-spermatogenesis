@@ -158,3 +158,41 @@ button.paperrow:hover{border-color:var(--acc)}
 .paperrow .ptxt{display:block;min-width:0}
 .paperrow .ptitle{display:block;font-size:15.5px;line-height:1.35}
 .paperrow .pby{display:block;margin-top:4px}
+
+/* smoking paper: chips + matrix */
+.sm-h{margin:18px 0 2px;font-size:16px}
+.mirs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12.5px;padding:3px 8px;border:1px solid;border-radius:99px;background:#0f1a2b;color:#e2e8f0;cursor:pointer}
+.chip.has{box-shadow:0 0 0 2px #5eead4 inset}
+.chip.on{background:#173042}
+.chip .pv{color:var(--mute);font-size:11.5px}
+.chip .q{font-size:11px;padding:0 5px;border-radius:99px;margin-left:2px}
+.chip .q.ok{background:#14532d;color:#bbf7d0}.chip .q.no{background:#4c1d24;color:#fecdd3}
+.mscroll{overflow-x:auto}
+.mtab{border-collapse:separate;border-spacing:3px;font-size:13px}
+.mtab th{font-weight:600;color:#cbd7e4;padding:3px 6px;text-align:center;white-space:nowrap}
+.mtab th.rh{text-align:right;cursor:pointer}.mtab th.gh{cursor:pointer}
+.mtab td{width:56px;height:30px;text-align:center;border-radius:5px;background:#0f1a2b;cursor:pointer}
+.mtab td.fit{background:#0f3a3a;color:#5eead4;font-size:16px}
+.mtab td.nofit{background:#2a2230;color:#e9c46a;font-size:16px}
+.mtab td.sel,.mtab th.sel{outline:2px solid #5eead4;outline-offset:-2px;background-color:#173042}
+@media(max-width:900px){.mirs{grid-template-columns:1fr}}
+
+/* ===== how genes work page ===== */
+.rna .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 3px 0 10px;vertical-align:-1px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.steps button{font-size:13px;padding:5px 11px}
+.steps button.on{border-color:var(--acc);color:var(--acc)}
+.scene{padding:10px 12px}
+.scenehead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:4px}
+#scene{width:100%;height:auto;display:block;background:#080e19;border-radius:8px}
+.navbtns{display:flex;gap:8px;margin-top:10px;justify-content:center}
+.cap{margin-top:10px}.cap p{font-size:16px;line-height:1.55}
+.inspermp{margin-top:8px!important;padding:8px 10px;border-left:3px solid var(--acc);background:#10222a;font-size:14.5px!important}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:14px}
+.ctl label{display:flex;gap:8px;align-items:center}
+.ctl input[type=range]{width:170px}
+.ctl .read{flex-basis:100%;color:#cbd7e4}
+
+.ctl button.on{border-color:var(--acc);color:var(--acc)}
